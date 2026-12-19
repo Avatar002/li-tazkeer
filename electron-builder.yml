@@ -1,0 +1,44 @@
+appId: com.litazkeer.app
+productName: Li-Tazkeer
+copyright: Copyright © 2026 Omar
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - '!**/*.map'
+  # better-sqlite3 only needs its compiled .node at runtime; its C sources/build files just bloat the package
+  - '!**/node_modules/better-sqlite3/{deps,src,binding.gyp}'
+  - '!**/node_modules/better-sqlite3/{deps,src}/**'
+  - '!**/node_modules/better-sqlite3/build/Release/{obj,.deps,*.exp,*.lib,*.pdb}'
+asar: true
+asarUnpack:
+  - '**/*.node'
+npmRebuild: true
+compression: maximum
+electronLanguages: [en-US, ar, es]
+# Large offline content and alert sounds live outside the asar so they can be streamed/imported directly.
+extraResources:
+  - from: src/assets/audio
+    to: audio
+    filter: ['**/*.mp3', '**/*.ogg', '**/*.wav']
+  - from: resources/data
+    to: data
+win:
+  icon: build/icon.png
+  requestedExecutionLevel: asInvoker
+  target:
+    - { target: nsis, arch: [x64] }
+    - { target: portable, arch: [x64] }
+nsis:
+  artifactName: ${productName}-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Li-Tazkeer
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}

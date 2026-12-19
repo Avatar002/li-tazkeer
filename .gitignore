@@ -1,0 +1,16 @@
+node_modules
+out
+dist
+*.log
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+build/
+dist/
+*.exe
+*.obj
+*.o
+*.db
+.env
+local.properties
